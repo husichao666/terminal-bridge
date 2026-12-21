@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+usage() {
+    printf '%s\n' '用法：' \
+      '  ./tbridge tmux dev-a | dev-b' \
+      '  ./tbridge tmux bind | unbind [dev-a|dev-b]' \
+      '  ./tbridge iterm2 bind | unbind' \
+      '  ./tbridge {tmux|iterm2} status | serve | test' \
+      '  ./tbridge test      运行两个后端的本地测试' \
+      '旧命令 ./tbridge dev-a、dev-b、bind、unbind、status、serve 默认使用 tmux。'
+}
+case "${1:-help}" in
+    help|-h|--help) usage; exit 0 ;;
+    test) ./tbridge iterm2 test; exec ./tbridge tmux test ;;
+    tmux|iterm2) backend="$1"; shift ;;
+    dev-a|dev-b|bind|unbind|status|serve) backend=tmux ;;
+    *) usage >&2; exit 2 ;;
+esac
+case "$backend" in
+    tmux)
+        case "${1:-}" in
+            test) cd tmux; exec /usr/bin/python3 -B test_tmux.py ;;
+            dev-a|dev-b|bind|unbind|status|serve) exec /usr/bin/python3 -B tmux/server.py "$@" ;;
+            *) usage >&2; exit 2 ;;
+        esac ;;
+    iterm2)
+        cd iterm2
+        py=.venv/bin/python
+        if [ ! -x "$py" ]; then echo '请先按 README 安装 iTerm2 后端依赖' >&2; exit 1; fi
+        [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+        case "$1" in
+            serve) exec "$py" -B bridge.py ;;
+            bind|unbind|status) exec "$py" -B bridge.py "$1" ;;
+            test) exec "$py" -B -m unittest -v test_bridge test_identity ;;
+            *) usage >&2; exit 2 ;;
+        esac ;;
+esac

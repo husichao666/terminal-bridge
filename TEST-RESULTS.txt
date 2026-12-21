@@ -1,0 +1,52 @@
+test_markers (test_bridge.Test) ... ok
+test_mcp (test_bridge.Test) ... ok
+test_pending (test_bridge.Test) ... ok
+test_shell (test_bridge.Test) ... ok
+test_ambiguous (test_identity.BeforeSend) ... ok
+test_changed_window (test_identity.BeforeSend) ... ok
+test_denied (test_identity.BeforeSend) ... ok
+test_disconnect_after_probe (test_identity.BeforeSend) ... ok
+test_disconnect_does_not_send_ctrl_c (test_identity.BeforeSend) ... ok
+test_echo_only (test_identity.BeforeSend) ... ok
+test_jump_host (test_identity.BeforeSend) ... ok
+test_password_after_probe (test_identity.BeforeSend) ... ok
+test_read_error (test_identity.BeforeSend) ... ok
+test_shell_replaced (test_identity.BeforeSend) ... ok
+test_stale_ack (test_identity.BeforeSend) ... ok
+test_success_twice_fresh_probe (test_identity.BeforeSend) ... ok
+test_timeout (test_identity.BeforeSend) ... ok
+test_visible_login_before_probe (test_identity.BeforeSend) ... ok
+test_visible_logout_before_probe (test_identity.BeforeSend) ... ok
+test_wrong_uid (test_identity.BeforeSend) ... ok
+test_wrong_user (test_identity.BeforeSend) ... ok
+test_bind_probe_and_reuse (test_identity.ShellIdentity) ... ok
+test_disconnect_after_start (test_identity.ShellIdentity) ... ok
+test_identity_changes_in_gap (test_identity.ShellIdentity) ... ok
+test_new_shell_cannot_run_payload (test_identity.ShellIdentity) ... ok
+test_no_old_ready (test_identity.ShellIdentity) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.637s
+
+OK
+test_ambiguous_pane (__main__.Guard) ... ok
+test_bad_input (__main__.Guard) ... ok
+test_closed_during_job (__main__.Guard) ... ok
+test_disabled_states (__main__.Guard) ... ok
+test_identity_mismatch (__main__.Guard) ... ok
+test_password (__main__.Guard) ... ok
+test_silent_command (__main__.Guard) ... ok
+test_unknown_job (__main__.Guard) ... ok
+test_wrong_alias (__main__.Guard) ... ok
+test_both_shells (__main__.Live) ... ok
+test_interrupt (__main__.Live) ... ok
+test_missing_function_after_new_shell (__main__.Live) ... ok
+test_pending_job (__main__.Live) ... ok
+test_recreate_same_name (__main__.Live) ... ok
+test_ssh_metadata_change (__main__.Live) ... ok
+test_synchronized_panes (__main__.Live) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 17.992s
+
+OK

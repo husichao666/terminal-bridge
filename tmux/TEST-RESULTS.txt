@@ -1,0 +1,21 @@
+test_ambiguous_pane (__main__.Guard) ... ok
+test_bad_input (__main__.Guard) ... ok
+test_closed_during_job (__main__.Guard) ... ok
+test_disabled_states (__main__.Guard) ... ok
+test_identity_mismatch (__main__.Guard) ... ok
+test_password (__main__.Guard) ... ok
+test_silent_command (__main__.Guard) ... ok
+test_unknown_job (__main__.Guard) ... ok
+test_wrong_alias (__main__.Guard) ... ok
+test_both_shells (__main__.Live) ... ok
+test_interrupt (__main__.Live) ... ok
+test_missing_function_after_new_shell (__main__.Live) ... ok
+test_pending_job (__main__.Live) ... ok
+test_recreate_same_name (__main__.Live) ... ok
+test_ssh_metadata_change (__main__.Live) ... ok
+test_synchronized_panes (__main__.Live) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 18.316s
+
+OK
